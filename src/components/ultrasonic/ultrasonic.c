@@ -9,7 +9,6 @@
 static const char *TAG = "ultrasonic";
 
 static void clean_signal();
-
 static void send_pulse();
 
 void ultrasonic_init() {
@@ -20,6 +19,7 @@ void ultrasonic_init() {
     if (gpio_config_trig != ESP_OK || gpio_config_echo != ESP_OK) {
         ESP_LOGE(TAG, "Error configuring GPIO pins for ultrasonic sensor");
     }
+
 }
 
 bool detect_obstacle() {
@@ -53,7 +53,15 @@ bool detect_obstacle() {
     float distance = (pulse_duration / 2.0) * 0.0343f;
 
     bool obstacle_detected = distance_check(distance);
-    return obstacle_detected;
+
+    if (obstacle_detected) {
+        ESP_LOGI(TAG, "Obstacle detected at distance: %.2f cm", distance);
+        return true;
+    } else {
+        ESP_LOGI(TAG, "No obstacle detected. Distance: %.2f cm", distance);
+        return false;
+    }
+
 }
 
 
