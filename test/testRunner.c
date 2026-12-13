@@ -4,7 +4,7 @@
 
 
 
-void app_main(void) {
+void main(void) {
     UNITY_BEGIN();
     RUN_TEST(angle_to_duty_test);
     RUN_TEST(test_ultrasonic_distance_check);

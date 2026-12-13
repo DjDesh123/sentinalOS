@@ -18,4 +18,4 @@ jobs:
       - name: Build Project
         run: pio run -e upesy_wroom
       - name: Run Tests
-        run: pio test -e upesy_wroom
+        run: pio test -e native
