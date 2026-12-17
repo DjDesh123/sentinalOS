@@ -1,9 +1,8 @@
 #include "include/components/ultrasonic/ultrasonic.h"
+#include "ultrasonicMaths.h"
 #include <esp_timer.h>
 #include <esp_err.h>
 #include <esp_log.h>
-#include "lib/ultrasonicMaths/ultrasonicMaths.h"
-
 
 #define TRIG_PIN 33
 #define ECHO_PIN 25
@@ -24,6 +23,7 @@ void ultrasonic_init() {
 
 }
 
+// take the bool for an interupt to stop the servo when the item is detected in range of the ultrasonic sensor
 bool detect_obstacle() {
 
     // starts with a clean signal
@@ -56,13 +56,7 @@ bool detect_obstacle() {
 
     bool obstacle_detected = distance_check(distance);
 
-    if (obstacle_detected) {
-        ESP_LOGI(TAG, "Obstacle detected at distance: %.2f cm", distance);
-        return true;
-    } else {
-        ESP_LOGI(TAG, "No obstacle detected. Distance: %.2f cm", distance);
-        return false;
-    }
+    return obstacle_detected;
 
 }
 
