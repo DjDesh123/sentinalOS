@@ -5,12 +5,14 @@
 static const char *TAG = "ultrasonic";
 
 
+
 bool distance_check(float distance) {
-    if (distance < 10.0f) {
+    static const float OBSTACLE_THRESHOLD = 20.0f; 
+    if (distance <= OBSTACLE_THRESHOLD) {
         printf(TAG, "Obstacle detected at %.2f cm", distance);
         return true;
     } else {
-        printf(TAG, "No obstacle detected. Distance: %.2f cm", distance);
+        printf(TAG, "No obstacle detected!");
         return false;
     }
 }
