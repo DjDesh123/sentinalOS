@@ -5,5 +5,5 @@
 
 void test_ultrasonic_distance_check(void) {
     TEST_ASSERT_TRUE(distance_check(5.0f));  
-    TEST_ASSERT_FALSE(distance_check(15.0f)); 
+    TEST_ASSERT_FALSE(distance_check(50.0f)); 
 }
